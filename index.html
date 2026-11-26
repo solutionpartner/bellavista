@@ -238,6 +238,111 @@ footer.site-foot{background:#080807;border-top:1px solid rgba(255,255,255,.08);p
   .stats-inner{grid-template-columns:1fr 1fr}
   .foot-grid{grid-template-columns:1fr}
 }
+/* ===== FLEET / CARRIAGES ===== */
+#fleet{background:#0d0d0c}
+.fleet-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2.4vw,30px);margin-top:clamp(44px,7vh,80px)}
+.car{border:1px solid rgba(255,255,255,.10);border-radius:16px;overflow:hidden;background:#0e0e0d;transition:transform 520ms var(--ease-quint),box-shadow 520ms ease,border-color 400ms ease}
+.car:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.28);box-shadow:0 26px 50px rgba(0,0,0,.5)}
+.ph2{display:grid;place-items:center;aspect-ratio:16/9;background:linear-gradient(150deg,#16231b,#1E2B1C 58%,#241f16);border-bottom:1px solid rgba(255,255,255,.10)}
+.ph2 .art{width:82px;height:82px;color:rgba(255,255,255,.78)}
+.ph2 .art svg{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+.car-body{padding:24px 22px 26px}
+.car-body .kind{font-family:var(--font-body);font-size:.6rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:10px}
+.car-body h3{margin:0 0 10px;font-family:var(--font-display);font-weight:400;font-size:1.5rem;line-height:1;color:#fff}
+.car-body p{margin:0 0 16px;font-size:.85rem;line-height:1.55;color:rgba(255,255,255,.62)}
+.specs{display:flex;flex-wrap:wrap;gap:8px}
+.specs span{font-family:var(--font-body);font-size:.62rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 11px;background:rgba(255,255,255,.04)}
+/* ===== INCLUDED ===== */
+#included{background:linear-gradient(180deg,#10100e,#0b0b0a)}
+.incl-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(14px,2vw,26px);margin-top:clamp(44px,7vh,80px)}
+.incl{text-align:center;padding:30px 18px;border:1px solid rgba(255,255,255,.10);border-radius:14px;background:rgba(255,255,255,.02)}
+.incl .ico{width:52px;height:52px;margin:0 auto 18px;border-radius:50%;border:1px solid rgba(255,255,255,.22);display:grid;place-items:center;color:#fff}
+.incl .ico svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.incl h3{margin:0 0 8px;font-family:var(--font-display);font-weight:400;font-size:1.15rem;line-height:1.05;color:#fff}
+.incl p{margin:0;font-size:.78rem;line-height:1.5;color:rgba(255,255,255,.58)}
+/* ===== ITINERARIES (extended) ===== */
+#itineraries{background:#0b0b0a}
+.itin{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(28px,4vw,64px);align-items:center;border-top:1px solid rgba(255,255,255,.10);padding:clamp(44px,7vh,64px) 0}
+.itin:first-of-type{border-top:none;padding-top:clamp(26px,4vh,40px)}
+.itin:last-of-type{padding-bottom:clamp(8px,2vh,12px)}
+.itin .ph2{aspect-ratio:4/3;background:linear-gradient(160deg,#16344a,#1E2B1C 60%,#241f16)}
+.itin h3{margin:0 0 12px;font-family:var(--font-display);font-weight:400;font-size:clamp(1.7rem,3vw,2.3rem);line-height:1.02;color:#fff}
+.itin .meta{display:flex;flex-wrap:wrap;gap:14px 26px;margin:0 0 8px;font-family:var(--font-body);font-size:.64rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.itin .meta b{color:#e9dcc3;font-weight:700}
+.itin .intro{margin:0 0 22px;max-width:52ch;font-size:.92rem;line-height:1.6;color:rgba(255,255,255,.7)}
+ol.timeline{list-style:none;margin:0;padding:0}
+ol.timeline li{display:grid;grid-template-columns:88px 1fr;gap:16px;padding:11px 0;border-top:1px dashed rgba(255,255,255,.16)}
+ol.timeline li:first-of-type{border-top:none}
+ol.timeline time{font-family:var(--font-body);font-size:.64rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#e9dcc3;padding-top:2px}
+ol.timeline span{font-size:.86rem;line-height:1.5;color:rgba(255,255,255,.72)}
+.itin .cta-inline{display:inline-flex;align-items:center;gap:10px;margin-top:26px;font-family:var(--font-body);font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#fff}
+.itin .cta-inline:hover{color:#e9dcc3}
+.itin .cta-inline::after{content:"→";font-size:.9rem}
+/* ===== TEAM / CONCIERGE ===== */
+#team{background:#0e0e0d}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2.4vw,30px);margin-top:clamp(44px,7vh,80px)}
+.member{border:1px solid rgba(255,255,255,.10);border-radius:16px;background:#0b0b0a;overflow:hidden;transition:border-color 400ms ease}
+.member:hover{border-color:rgba(255,255,255,.26)}
+.member .avatar2{aspect-ratio:1/1;display:grid;place-items:center;background:linear-gradient(150deg,#1E2B1C,#2b241a 80%);color:rgba(255,255,255,.9);font-family:var(--font-display);font-size:3.2rem;font-weight:400}
+.member .who{padding:20px 20px 24px}
+.member .who b{display:block;font-family:var(--font-display);font-weight:400;font-size:1.3rem;line-height:1;color:#fff}
+.member .who .role{margin-top:7px;font-family:var(--font-body);font-size:.6rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#e9dcc3}
+.member .who p{margin:13px 0 0;font-size:.8rem;line-height:1.55;color:rgba(255,255,255,.58)}
+/* ===== SEASONS / WHEN TO TRAVEL ===== */
+#seasons{background:#0b0b0a}
+.season-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,30px);margin-top:clamp(44px,7vh,80px)}
+.season{border:1px solid rgba(255,255,255,.10);border-radius:16px;overflow:hidden;background:#0e0e0d;transition:transform 520ms var(--ease-quint),border-color 400ms ease}
+.season:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.28)}
+.season .season-flag{aspect-ratio:16/8;display:grid;place-items:center;background:linear-gradient(160deg,#16344a,#1E2B1C 60%,#241f16);color:rgba(255,255,255,.7);font-family:var(--font-display);font-style:italic;font-size:1.5rem;border-bottom:1px solid rgba(255,255,255,.10)}
+.season-body{padding:24px 24px 26px}
+.season-body h3{margin:0 0 10px;font-family:var(--font-display);font-weight:400;font-size:1.55rem;line-height:1;color:#fff}
+.season-body .months{margin:0 0 14px;font-family:var(--font-body);font-size:.64rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#e9dcc3}
+.season-body p{margin:0;font-size:.85rem;line-height:1.55;color:rgba(255,255,255,.62)}
+/* ===== PRESS ===== */
+#press{background:#0d0d0c}
+.press-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,30px);margin-top:clamp(44px,7vh,80px)}
+.quote-card{background:#0e0e0d;border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:30px 26px;display:flex;flex-direction:column}
+.quote-card>p.quote{flex:1;margin:0 0 26px;font-family:var(--font-display);font-style:italic;font-weight:400;font-size:1.15rem;line-height:1.45;color:rgba(255,255,255,.9)}
+.quote-card>p.quote::before{content:"“";color:rgba(255,255,255,.22);font-size:1.4rem;margin-right:2px}
+.press-by{display:flex;align-items:center;gap:14px;border-top:1px solid rgba(255,255,255,.09);padding-top:20px}
+.press-by .plogo{width:46px;height:46px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(150deg,#1E2B1C,#2b241a);color:rgba(255,255,255,.88);font-family:var(--font-display);font-size:.95rem}
+.press-by b{display:block;font-family:var(--font-body);font-size:.72rem;letter-spacing:.08em;color:#fff}
+.press-by span{font-size:.68rem;color:rgba(255,255,255,.5)}
+/* ===== SUSTAINABILITY ===== */
+#sustainability{background:linear-gradient(180deg,#0b0b0a,#10100e)}
+.sus-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(36px,5vw,80px);align-items:center}
+.sus-grid h2 em{color:#9ec5a6}
+.sus-grid>p{margin:0 0 26px;max-width:46ch;color:rgba(255,255,255,.7);line-height:1.6}
+.sus-list{list-style:none;margin:0;padding:0}
+.sus-list li{display:flex;gap:14px;align-items:flex-start;padding:13px 0;border-top:1px dashed rgba(255,255,255,.14)}
+.sus-list li::before{content:"✓";color:#9ec5a6;font-weight:700;font-size:1rem;line-height:1.3}
+.sus-list li span{font-size:.9rem;line-height:1.5;color:rgba(255,255,255,.74)}
+.sus-footprint{border:1px solid rgba(255,255,255,.12);border-radius:18px;background:rgba(255,255,255,.03);padding:clamp(26px,3.5vw,40px);text-align:center}
+.sus-footprint .fp-num{font-family:var(--font-display);font-weight:400;font-size:clamp(3rem,6vw,4.6rem);line-height:.95;color:#9ec5a6}
+.sus-footprint .fp-desc{margin-top:10px;font-size:.9rem;line-height:1.55;color:rgba(255,255,255,.72)}
+.sus-footprint .fp-rows{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px;border-top:1px dashed rgba(255,255,255,.14);padding-top:22px}
+.sus-footprint .fp-rows b{display:block;font-family:var(--font-display);font-weight:400;font-size:1.5rem;color:#fff}
+.sus-footprint .fp-rows span{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+/* new-section responsive */
+@media (max-width:1024px){
+  .fleet-grid{grid-template-columns:repeat(2,1fr)}
+  .incl-grid{grid-template-columns:repeat(3,1fr)}
+  .itin{grid-template-columns:1fr;gap:28px}
+  .itin .ph2{aspect-ratio:16/9}
+  .team-grid{grid-template-columns:repeat(2,1fr)}
+  .season-grid{grid-template-columns:1fr}
+  .press-grid{grid-template-columns:1fr}
+  .sus-grid{grid-template-columns:1fr;gap:36px}
+  .press-grid{grid-template-columns:repeat(2,1fr)}
+  .sus-footprint{max-width:560px;margin:0 auto}
+}
+@media (max-width:680px){
+  .fleet-grid{grid-template-columns:1fr}
+  .incl-grid{grid-template-columns:1fr 1fr}
+  .team-grid{grid-template-columns:1fr}
+  .press-grid{grid-template-columns:1fr}
+  ol.timeline li{grid-template-columns:76px 1fr}
+}
 </style>
 <style>.ph,.ph-light{position:relative;overflow:hidden}.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ph.ph-light img{position:relative;display:block}</style></head>
 <body style="background:#0b0b0a">
@@ -371,6 +476,135 @@ footer.site-foot{background:#080807;border-top:1px solid rgba(255,255,255,.08);p
   </div>
 </section>
 
+<!-- ===== FLEET: our carriages ===== -->
+<section class="section section--tight" id="fleet">
+  <div class="wrap">
+    <p class="eyebrow b-reveal">Our Fleet — The Carriages</p>
+    <h2 class="h2 b-reveal">A rolling hotel,<br><em>carriage by carriage.</em></h2>
+    <p class="lede b-reveal">Four private carriages make up every Bellavista consist — none of them older than 2019, all re-trimmed in wool, walnut and brushed brass. Choose your berth; the window does the rest.</p>
+    <div class="fleet-grid">
+      <div class="car b-reveal">
+        <div class="ph2"><span class="art"><svg viewBox="0 0 24 24"><path d="M3 19h18"/><path d="M5 19V9a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v10"/><path d="M2 6l6 4h8l6-4"/><path d="M8 13h6"/></svg></span></div>
+        <div class="car-body">
+          <span class="kind">Observation Dome</span>
+          <h3>The Aurora Dome</h3>
+          <p>A curved glass ceiling and deep settees — aurora over Aurgave, vines over the Riviera, both from the same seat.</p>
+          <div class="specs"><span>18 seats</span><span>24 m</span><span>Chai &amp; bar</span></div>
+        </div>
+      </div>
+      <div class="car b-reveal">
+        <div class="ph2"><span class="art"><svg viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M4 19V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v11"/><rect x="7" y="9" width="4" height="4" rx="1"/><rect x="13" y="9" width="4" height="4" rx="1"/><circle cx="12" cy="16" r="1.6"/></svg></span></div>
+        <div class="car-body">
+          <span class="kind">Suite Carriage</span>
+          <h3>The Grand Suites</h3>
+          <p>Ten sleeping compartments, each its own washroom, Berber wool rugs and linen dyed in Prato. Beds turn down at eight.</p>
+          <div class="specs"><span>10 suites</span><span>Own bath</span><span>Turn-down</span></div>
+        </div>
+      </div>
+      <div class="car b-reveal">
+        <div class="ph2"><span class="art"><svg viewBox="0 0 24 24"><path d="M5 20h14"/><path d="M5 20V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v15"/><path d="M8 22v-2"/><path d="M16 22v-2"/><circle cx="12" cy="9" r="2.4"/><path d="M12 11.4v3.2"/></svg></span></div>
+        <div class="car-body">
+          <span class="kind">Chef's Kitchen &amp; Dining</span>
+          <h3>Table Bellavista</h3>
+          <p>A galley fit for a three-star kitchen and a dining car with four tables — linen, silver, and produce bought at the platforms we pass.</p>
+          <div class="specs"><span>4 tables</span><span>40 seats</span><span>Table d'hôte</span></div>
+        </div>
+      </div>
+      <div class="car b-reveal">
+        <div class="ph2"><span class="art"><svg viewBox="0 0 24 24"><path d="M5 19V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v13"/><path d="M3 19h18"/><path d="M8 9h8"/><path d="M8 13h8"/></svg></span></div>
+        <div class="car-body">
+          <span class="kind">Library &amp; Salon</span>
+          <h3>The Reading Room</h3>
+          <p>A rolling study of maps, field guides and the writers of each country — whiskey by the fire, chai by the shore.</p>
+          <div class="specs"><span>24 shelves</span><span>Armchairs</span><span>Piano</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="lede b-reveal" style="margin-top:36px;max-width:60ch;font-size:.86rem">Each consist carries 40 guests and a crew of 14 — a butler for every ten travellers, a chef and two galleys, and a concierge who boards before you do.</p>
+  </div>
+</section>
+
+<!-- ===== INCLUDED ===== -->
+<section class="section section--tight" id="included">
+  <div class="wrap">
+    <p class="eyebrow b-reveal" style="justify-content:center">What's Included</p>
+    <h2 class="h2 b-reveal" style="text-align:center">Everything, from platform to pier.</h2>
+    <div class="incl-grid">
+      <div class="incl b-reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/></svg></div><h3>Private cabin</h3><p>An en-suite berth for every guest, twice-daily service.</p></div>
+      <div class="incl b-reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" x2="18" y1="17" y2="17"/></svg></div><h3>All meals</h3><p>Breakfast to late supper, wine included, menus local each day.</p></div>
+      <div class="incl b-reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div><h3>Butler service</h3><p>A carriage steward, attendant from boarding to last coffee.</p></div>
+      <div class="incl b-reveal"><div class="ico"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 9h20"/><path d="m6 13 2 2 3-4 4 5 3-3"/></svg></div><h3>Excursions</h3><p>Guided shore days and mountain hikes, all transfers private.</p></div>
+      <div class="incl b-reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M21 6.5v8a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z"/><path d="M7 11H4.5A2.5 2.5 0 0 0 2 13.5v3A2.5 2.5 0 0 0 4.5 19H7"/></svg></div><h3>All transport</h3><p>Every rail fare, ferry and chauffeur between stations included.</p></div>
+      <div class="incl b-reveal"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Concierge 24/7</h3><p>A designer on call for the whole journey, before and after.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ITINERARIES: extended day-by-day ===== -->
+<section class="section" id="itineraries">
+  <div class="wrap">
+    <p class="eyebrow b-reveal">Signature Itineraries — Day by Day</p>
+    <h2 class="h2 b-reveal">Slow by design,<br><em>written for the window.</em></h2>
+
+    <div class="itin b-reveal">
+      <div>
+        <span class="meta"><b>Norway</b><span>Oslo → Bergen</span><span>6 days · 5 nights</span></span>
+        <h3>Fjords &amp; Midnight Dome</h3>
+        <p class="intro">The Alpine route in daylight, the fjord arms by dusk. One carriage, dome-facing berths, and mornings that begin with a bell and warm cardamom buns.</p>
+        <ol class="timeline">
+          <li><time>Day 01</time><span>Board Oslo at 14:00; champagne in the Reading Room while the city slips away to the north.</span></li>
+          <li><time>Day 02</time><span>The Hardangervidda plateau at window height — fjord horses at cold, white lakes.</span></li>
+          <li><time>Day 03</time><span>Stegastein viewpoint at dawn; a stilted village and farmhouse supper ashore.</span></li>
+          <li><time>Day 04</time><span>Flåm's mountain railway by private charter, waterfalls threading the windows.</span></li>
+          <li><time>Day 05</time><span>Møre og Romsdal by dome car — northern light that never fully quits.</span></li>
+          <li><time>Day 06</time><span>Bergen to port, past the wharf houses; a ferry onward to a quiet hotel night.</span></li>
+        </ol>
+        <a class="cta-inline" href="#enquire">Request this itinerary</a>
+      </div>
+      <div class="ph2" aria-hidden="true"><span class="art"><svg viewBox="0 0 24 24" style="width:120px;height:120px"><path d="M3 20h18"/><path d="M5 20V8a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v12"/><path d="M3 6l5 4 5-4"/><path d="M9.5 11v3"/></svg></span></div>
+    </div>
+
+    <div class="itin b-reveal">
+      <div>
+        <span class="meta"><b>Turkey</b><span>Istanbul → Cappadocia</span><span>7 days · 6 nights</span></span>
+        <h3>Anatolian Orient</h3>
+        <p class="intro">Two seas then a high prairie, stretching east. Chai in the dome at sundown, hot springs by lantern, and a final dawn of balloons over fairy chimneys.</p>
+        <ol class="timeline">
+          <li><time>Day 01</time><span>Board beside the Bosporus; the Bosphorus Strait in your wake as the train turns east.</span></li>
+          <li><time>Day 02</time><span>Safranbolu's old town on foot, then a rooftop mint tea and the carriage onward.</span></li>
+          <li><time>Day 03</time><span>Ankara museums by appointment; the Anatolian plateau opens wide beyond.</span></li>
+          <li><time>Day 04</time><span>Konya and the whirling dervishes rimmed in lantern light.</span></li>
+          <li><time>Day 05</time><span>Salt lake Tuz at rose hour, then the high prairie of the Taurus fringe.</span></li>
+          <li><time>Day 06</time><span>Cappadocia: a stone town for the night, the caves warm and lamplit.</span></li>
+          <li><time>Day 07</time><span>Balloons over the chimneys at first light; a farewell brunch on the terrace.</span></li>
+        </ol>
+        <a class="cta-inline" href="#enquire">Request this itinerary</a>
+      </div>
+      <div class="ph2" aria-hidden="true"><span class="art"><svg viewBox="0 0 24 24" style="width:120px;height:120px"><path d="M3 20h18"/><path d="M5 20V9a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v11"/><path d="M4 7l3-3 3 3"/><path d="M14 12h4M14 15h4"/></svg></span></div>
+    </div>
+
+    <div class="itin b-reveal">
+      <div>
+        <span class="meta"><b>Greece</b><span>Athens → Thessaloníki &amp; the isles</span><span>6 days · 5 nights</span></span>
+        <h3>Aegean &amp; Marble</h3>
+        <p class="intro">Mountain rail threading olive country, a ferry crossing to a private island slip, and mornings when the Mediterranean does all the talking.</p>
+        <ol class="timeline">
+          <li><time>Day 01</time><span>Athens from the Acropolis terrace at dusk, then a dinner of grilled fish in the carriage.</span></li>
+          <li><time>Day 02</time><span>The Peloponnese by track, threading olive groves and Roman aqueducts.</span></li>
+          <li><time>Day 03</time><span>Kalávryta's rack railway up the gorge — the sheer face inches from your window.</span></li>
+          <li><time>Day 04</time><span>Thessaloníki's waterfront promenade at golden hour, mezze ashore.</span></li>
+          <li><time>Day 05</time><span>Ferry to a private cove; swimming, a stone taverna, and the carriage waiting at the dock.</span></li>
+          <li><time>Day 06</time><span>Morning return to the Peloponnese — a final coast run and farewell in Athens.</span></li>
+        </ol>
+        <a class="cta-inline" href="#enquire">Request this itinerary</a>
+      </div>
+      <div class="ph2" aria-hidden="true"><span class="art"><svg viewBox="0 0 24 24" style="width:120px;height:120px"><path d="M3 20h18"/><path d="M5 20V8a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v12"/><path d="M3 6l5 4 5-4"/><path d="M9.5 11l1 4 4.5 2"/></svg></span></div>
+    </div>
+
+    <p class="lede b-reveal" style="margin-top:42px;font-size:.86rem">An accompanying <b style="font-weight:600;color:#fff">Riviera in Motion</b> (Italy, 5 days) is detailed alongside every booking — request it when you enquire.</p>
+  </div>
+</section>
+
 <!-- ===== STATS band ===== -->
 <section class="section" id="stats">
   <div class="wrap">
@@ -398,6 +632,119 @@ footer.site-foot{background:#080807;border-top:1px solid rgba(255,255,255,.08);p
         <button type="button" aria-current="true"></button>
         <button type="button" aria-current="false"></button>
         <button type="button" aria-current="false"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TEAM / CONCIERGE ===== -->
+<section class="section section--tight" id="team">
+  <div class="wrap">
+    <p class="eyebrow b-reveal">The Team — Your Concierge Onboard</p>
+    <h2 class="h2 b-reveal">Faces you'll know<br><em>by the second morning.</em></h2>
+    <div class="team-grid">
+      <div class="member b-reveal">
+        <div class="avatar2" aria-hidden="true">E</div>
+        <div class="who"><b>Èlia Ferrer</b><span class="role">Founder &amp; Journey Lead</span><p>Twenty-five years on the rails; she has personally ridden every Bellavista route at least twice. Her rule: no guest is ever asked a question she hasn't answered first.</p></div>
+      </div>
+      <div class="member b-reveal">
+        <div class="avatar2" aria-hidden="true">M</div>
+        <div class="who"><b>Mikael Lang</b><span class="role">Head Concierge</span><p>Three languages, one memory for birthdays, and a knack for sourcing the last pallet of double-cream weirdness in any station town. Boards an hour before each departure.</p></div>
+      </div>
+      <div class="member b-reveal">
+        <div class="avatar2" aria-hidden="true">S</div>
+        <div class="who"><b>Sofia Verghis</b><span class="role">Executive Chef</span><p>Two Michelin stars behind her, now a rolling one — menus written each dawn from whatever the morning markets decide to be proud of.</p></div>
+      </div>
+      <div class="member b-reveal">
+        <div class="avatar2" aria-hidden="true">T</div>
+        <div class="who"><b>Théo Cardona</b><span class="role">Guest Designer</span><p>Dietary notes, sleeping-car geometry, a window that faces the right way at sunrise — Théo pieces the small things together before you ever ask.</p></div>
+      </div>
+    </div>
+    <p class="lede b-reveal" style="margin-top:36px;font-size:.86rem">Your own concierge is assigned at booking and stays with you from the first phone call to the morning after the last platform — reachable on a line that never sleeps.</p>
+  </div>
+</section>
+
+<!-- ===== SEASONS / WHEN TO TRAVEL ===== -->
+<section class="section section--tight" id="seasons">
+  <div class="wrap">
+    <p class="eyebrow b-reveal">Packages &amp; Seasons</p>
+    <h2 class="h2 b-reveal">Four countries,<br><em>each dressed for its month.</em></h2>
+    <div class="season-grid">
+      <div class="season b-reveal">
+        <div class="season-flag" aria-hidden="true">Autumn Fjords</div>
+        <div class="season-body">
+          <h3>The Copper Fjords</h3>
+          <span class="months">September — October</span>
+          <p>Birch turning amber along the lake lines, quieter stations, aurora starting to sketch the sky. Norway at its most painterly, before the snow shuts the high passes.</p>
+        </div>
+      </div>
+      <div class="season b-reveal">
+        <div class="season-flag" aria-hidden="true">Spring Riviera</div>
+        <div class="season-body">
+          <h3>The Lemon Riviera</h3>
+          <span class="months">April — June</span>
+          <p>Cinque Terre in first bloom, cliff lemons heavy on the branch, mornings warm enough for coffee on the observation deck. Riviera in Motion at its brightest.</p>
+        </div>
+      </div>
+      <div class="season b-reveal">
+        <div class="season-flag" aria-hidden="true">Winter Highlands</div>
+        <div class="season-body">
+          <h3>Snow &amp; Marble</h3>
+          <span class="months">December — February</span>
+          <p>Thin cold over the Anatolian plateau and the Greek mountains, dome cars at their cosiest, fires lit early. Best light of the year, and the fewest other guests.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRESS ===== -->
+<section class="section section--tight" id="press">
+  <div class="wrap">
+    <p class="eyebrow b-reveal">Press &amp; Accolades</p>
+    <h2 class="h2 b-reveal">What the world<br><em>says from the aisle.</em></h2>
+    <div class="press-grid">
+      <div class="quote-card b-reveal">
+        <p class="quote">The only train I've boarded that reads the landscape back to you — dome, butler and a kitchen that thinks in seasons. This is hospitality as a form of attention.</p>
+        <div class="press-by"><span class="plogo">TT</span><span><b>Trains &amp; Table</b><span>Rail travel of the year, 2026</span></span></div>
+      </div>
+      <div class="quote-card b-reveal">
+        <p class="quote">Viatges Bellavista has quietly built the most civilised way to cross Norway, Italy, Turkey and Greece in one first-class carriage. Four countries, zero airport queues.</p>
+        <div class="press-by"><span class="plogo">WS</span><span><b>Winter Sun Weekly</b><span>"The year's best slow travel"</span></span></div>
+      </div>
+      <div class="quote-card b-reveal">
+        <p class="quote">A concierge who knows your name, a chef who buys at the platform, and a verticalise of Eidfjord, Londra and Mytilene rolling past a curved glass ceiling.</p>
+        <div class="press-by"><span class="plogo">RG</span><span><b>Rails &amp; Rauschen</b><span>Feature, January 2027</span></span></div>
+      </div>
+    </div>
+    <p class="lede b-reveal" style="margin-top:40px;text-align:center;max-width:none;font-size:.82rem">Named among <b style="font-weight:600;color:#fff">Europe's ten finest private-carriage operators</b> · Condé Radius Traveller <i>“Ones to Watch”</i> · Winner, Grand Dome Award 2026.</p>
+  </div>
+</section>
+
+<!-- ===== SUSTAINABILITY ===== -->
+<section class="section section--tight" id="sustainability">
+  <div class="wrap">
+    <div class="sus-grid">
+      <div>
+        <p class="eyebrow b-reveal">Sustainability</p>
+        <h2 class="h2 b-reveal">The lightest way<br><em>across the map.</em></h2>
+        <p class="b-reveal">Rail is already the kindest choice for the distances we cover — a single traveller by train emits roughly a third of the carbon of the same journey by plane. We push further, on every track.</p>
+        <ul class="sus-list b-reveal">
+          <li><span>100% of traction electricity sourced from verified renewable contracts across four rail networks.</span></li>
+          <li><span>Menus written from local producers — most ingredients travel fewer than 60 km to the carriage.</span></li>
+          <li><span>Single-use plastic ban across every consist; water, amenity kits and cutlery all refillable.</span></li>
+          <li><span>Hydropower-heavy routes, hired-first charter agreements and carbon-balanced berths.</span></li>
+        </ul>
+      </div>
+      <div class="b-reveal">
+        <div class="sus-footprint">
+          <div class="fp-num">−68%</div>
+          <p class="fp-desc">Average CO₂ per traveller on a Bellavista journey, compared with the same route by air — measured and offset to the gram.</p>
+          <div class="fp-rows">
+            <span><b>60 km</b><span>avg. food miles</span></span>
+            <span><b>100%</b><span>renewable traction</span></span>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -440,7 +787,12 @@ footer.site-foot{background:#080807;border-top:1px solid rgba(255,255,255,.08);p
       <div class="foot-col">
         <h4>Explore</h4>
         <a href="#journeys">Journeys</a>
+        <a href="#fleet">Our Fleet</a>
         <a href="#experience">The Experience</a>
+        <a href="#seasons">Seasons &amp; Packages</a>
+        <a href="#team">The Team</a>
+        <a href="#press">Press</a>
+        <a href="#sustainability">Sustainability</a>
         <a href="#voices">Guest Stories</a>
         <a href="#enquire">Plan a Trip</a>
       </div>
