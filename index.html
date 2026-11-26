@@ -121,6 +121,123 @@ body.menu-open{overflow:hidden}
   .train{animation:none;transform:scale(1.03)}
   .anim *, .anim *::before, .anim *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+/* ============ BODY / FOOTER (Viatges Bellavista) ============ */
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4.5vw,64px)}
+.section{position:relative;padding:clamp(88px,14vh,150px) 0}
+.section--tight{padding:clamp(64px,10vh,110px) 0}
+.eyebrow{display:flex;align-items:center;gap:16px;font-family:var(--font-body);font-size:.7rem;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:rgba(255,255,255,.55);margin:0 0 22px}
+.eyebrow::before{content:"";width:46px;height:1px;background:rgba(255,255,255,.35)}
+.eyebrow--dark{color:rgba(20,17,13,.55)}
+.eyebrow--dark::before{background:rgba(20,17,13,.35)}
+h2.h2{margin:0 0 18px;font-family:var(--font-display);font-weight:400;font-size:clamp(2rem,4.4vw,3.4rem);line-height:1.02;letter-spacing:-.01em;color:var(--ink-light)}
+h2.h2 em{font-style:italic}
+.lede{margin:0;max-width:46ch;font-size:clamp(1rem,1.4vw,1.15rem);line-height:1.5;color:rgba(255,255,255,.72)}/* ===== JOURNEYS ===== */
+#journeys{background:#0b0b0a}
+.jour-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,22px);margin-top:clamp(40px,6vh,70px)}
+.jour{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:#0e0e0d;text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;transition:transform 520ms var(--ease-quint),box-shadow 520ms ease}
+.jour:hover{transform:translateY(-8px);box-shadow:0 26px 50px rgba(0,0,0,.5)}
+.jour .ph{position:absolute;inset:0}
+.jour .ph-label{position:absolute;left:14px;top:14px;z-index:2;font-family:var(--font-body);font-size:.6rem;letter-spacing:.14em;color:rgba(255,255,255,.85);background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.25);padding:6px 10px;border-radius:6px;backdrop-filter:blur(4px);max-width:86%}
+.jour-body{position:relative;z-index:2;padding:110px 20px 22px;background:linear-gradient(to top,rgba(0,0,0,.82) 30%,rgba(0,0,0,0))}
+.jour .area{font-family:var(--font-body);font-size:.62rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.62);margin-bottom:8px}
+.jour h3{margin:0 0 8px;font-family:var(--font-display);font-weight:400;font-size:1.6rem;line-height:1;color:#fff}
+.jour p{margin:0;font-size:.82rem;line-height:1.45;color:rgba(255,255,255,.72)}
+.jour .price{margin-top:14px;display:inline-flex;align-items:center;gap:10px;font-family:var(--font-body);font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#fff}
+.jour .price i{font-style:normal;color:#fff;font-weight:400;font-size:1.05rem;font-family:var(--font-display)}
+.jour .price::after{content:"→";font-size:.85rem;color:rgba(255,255,255,.6);transition:transform 300ms ease}
+.jour:hover .price::after{transform:translateX(5px)}
+.jour86{display:grid;place-items:center;color:rgba(255,255,255,.28);font-family:var(--font-display);font-size:2.4rem}
+/* ===== EXPERIENCE ===== */
+#experience{background:linear-gradient(180deg,#0b0b0a, #10100e)}
+.amen-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2.4vw,30px);margin-top:clamp(44px,7vh,80px)}
+.amen{padding:34px 28px 30px;border:1px solid rgba(255,255,255,.10);border-radius:16px;background:rgba(255,255,255,.02);transition:border-color 400ms ease,background 400ms ease,transform 400ms ease}
+.amen:hover{border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.045);transform:translateY(-4px)}
+.amen .ico{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.22);margin-bottom:24px;color:#fff}
+.amen .ico svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.amen h3{margin:0 0 10px;font-family:var(--font-display);font-weight:400;font-size:1.4rem;line-height:1.05;color:#fff}
+.amen p{margin:0;font-size:.86rem;line-height:1.55;color:rgba(255,255,255,.62)}
+/* ===== STATS ===== */
+#stats{position:relative;padding:clamp(90px,15vh,160px) 0;background:
+  linear-gradient(rgba(11,11,10,.78),rgba(11,11,10,.88)),
+  linear-gradient(135deg,#14211a,#1E2B1C 60%,#241f16);
+  background-attachment:fixed;background-size:cover}
+#stats .eyebrow,#stats .eyebrow::before{color:rgba(255,255,255,.6);border-color:rgba(255,255,255,.4)}
+.stats-inner{display:grid;grid-template-columns:1.2fr repeat(3,1fr);gap:clamp(22px,3vw,44px);align-items:end;align-items:center}
+.stats-inner .tagline{font-family:var(--font-display);font-style:italic;font-size:clamp(1.4rem,2.6vw,2.2rem);line-height:1.25;color:#fff}
+.stat{text-align:right;padding-left:16px}
+.stat b{display:block;font-family:var(--font-display);font-weight:400;font-size:clamp(2.6rem,5vw,4.2rem);line-height:.9;color:#fff}
+.stat span{display:block;margin-top:12px;font-family:var(--font-body);font-size:.68rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+/* ===== VOICES ===== */
+#voices{background:#0b0b0a}
+.quote-wrap{max-width:860px;margin:clamp(50px,8vh,96px) auto 0;text-align:center}
+.quote-mark{font-family:var(--font-display);font-style:italic;font-size:5rem;line-height:.5;color:rgba(255,255,255,.28);display:block;margin-bottom:-8px}
+blockquote.q{margin:0 0 34px;font-family:var(--font-display);font-style:italic;font-weight:400;font-size:clamp(1.5rem,3vw,2.4rem);line-height:1.3;color:#fff}
+.q-attr{display:flex;align-items:center;justify-content:center;gap:16px}
+.q-attr .avatar{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(150deg,#1E2B1C,#264733);border:1px solid rgba(255,255,255,.25);color:#fff;font-family:var(--font-display);font-size:1.2rem}
+.q-attr .who{text-align:left}
+.q-attr .who b{display:block;font-family:var(--font-body);font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.q-attr .who span{font-size:.74rem;color:rgba(255,255,255,.5)}
+.q-nav{display:flex;justify-content:center;gap:10px;margin-top:40px}
+.q-nav button{width:40px;height:2px;border:none;background:rgba(255,255,255,.22);cursor:pointer;transition:background 300ms ease}
+.q-nav button[aria-current="true"]{background:#fff}
+/* ===== ENQUIRE ===== */
+#enquire{position:relative;overflow:hidden;background:
+  linear-gradient(rgba(11,11,10,.72),rgba(11,11,10,.82)),
+  linear-gradient(120deg,#1E2B1C,#2b241a 55%,#16344a);
+  background-attachment:fixed;background-size:cover}
+.enq-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(40px,6vw,90px);align-items:center}
+.enq-grid h2{max-width:18ch}
+.enq-grid h2 em{color:#e9dcc3}
+.enq-grid>p{margin:0;color:rgba(255,255,255,.72);line-height:1.5;max-width:38ch}
+form.enq{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:clamp(26px,4vw,42px);backdrop-filter:blur(10px)}
+form.enq label{display:block;font-family:var(--font-body);font-size:.66rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.6);margin:0 0 8px}
+.field{margin-bottom:18px}
+.field input,.field select,.field textarea{width:100%;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.18);border-radius:10px;color:#fff;font-family:var(--font-body);font-size:.9rem;padding:14px 16px;transition:border-color 250ms ease;box-sizing:border-box}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:rgba(255,255,255,.6)}
+.field select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,rgba(255,255,255,.7) 50%),linear-gradient(135deg,rgba(255,255,255,.7) 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 15px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+.field select option{background:#1a1a18;color:#fff}
+.field textarea{min-height:88px;resize:vertical}
+.enq .notes{margin:8px 0 0;font-size:.72rem;color:rgba(255,255,255,.45)}
+button.cta-solid{width:100%;font-family:var(--font-body);font-size:.76rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#14110d;background:#fff;border:none;border-radius:10px;padding:17px 24px;cursor:pointer;transition:transform 240ms ease,background 240ms ease}
+button.cta-solid:hover{background:#e9dcc3}
+/* ===== FOOTER ===== */
+footer.site-foot{background:#080807;border-top:1px solid rgba(255,255,255,.08);padding:clamp(64px,9vh,96px) 0 40px;margin-top:0}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.3fr;gap:clamp(32px,4vw,60px)}
+.foot-brand .logo{font-size:clamp(1.5rem,2.4vw,1.9rem)}
+.foot-brand p{margin:20px 0 0;font-size:.86rem;line-height:1.6;color:rgba(255,255,255,.58);max-width:30ch}
+.foot-col h4{margin:0 0 20px;font-family:var(--font-body);font-size:.66rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.foot-col a,.foot-col li{display:block;margin-bottom:12px;font-family:var(--font-body);font-size:.88rem;color:rgba(255,255,255,.72)}
+.foot-col a:hover{color:#fff}
+.foot-col ul{list-style:none;margin:0;padding:0}
+.foot-news p{font-size:.85rem;color:rgba(255,255,255,.58);margin:0 0 16px;line-height:1.55}
+.newsl{display:flex;gap:10px}
+.newsl input{flex:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:9px;color:#fff;font-family:var(--font-body);font-size:.86rem;padding:13px 15px;min-width:0}
+.newsl button{font-family:var(--font-body);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#14110d;background:#fff;border:none;border-radius:9px;padding:0 18px;cursor:pointer}
+.foot-bottom{margin-top:clamp(44px,7vh,70px);padding-top:26px;border-top:1px solid rgba(255,255,255,.08);display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;font-size:.74rem;color:rgba(255,255,255,.42)}
+.foot-bottom .socs{display:flex;gap:18px}
+.foot-bottom .socs a{font-size:.74rem;letter-spacing:.08em;color:rgba(255,255,255,.5)}
+/* scroll reveal */
+.b-reveal{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease-quint),transform .9s var(--ease-quint);transition-delay:var(--rd,0ms)}
+.b-reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .b-reveal{opacity:1;transform:none;transition:none}
+  #stats,#enquire{background-attachment:scroll}
+}
+@media (max-width:1024px){
+  .jour-grid{grid-template-columns:repeat(2,1fr)}
+  .amen-grid{grid-template-columns:repeat(2,1fr)}
+  .stats-inner{grid-template-columns:repeat(3,1fr)}
+  .stats-inner .tagline{grid-column:1/-1;text-align:center}
+  .stat{text-align:center;padding-left:0}
+  .enq-grid{grid-template-columns:1fr;gap:36px}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:40px}
+}
+@media (max-width:680px){
+  .jour-grid{grid-template-columns:1fr}
+  .amen-grid{grid-template-columns:1fr}
+  .stats-inner{grid-template-columns:1fr 1fr}
+  .foot-grid{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body style="background:#0b0b0a">
@@ -164,6 +281,193 @@ body.menu-open{overflow:hidden}
     </div>
   </div>
 </section>
+
+<!-- ===== JOURNEYS: featured itineraries ===== -->
+<section class="section" id="journeys">
+  <div class="wrap">
+    <p class="eyebrow b-reveal">Viatges Bellavista — Featured Journeys</p>
+    <h2 class="h2 b-reveal">Four countries,<br><em>one first-class carriage.</em></h2>
+    <p class="lede b-reveal">Private carriages across Scandinavia, the Mediterranean and the Anatolian highlands. Each journey is a slow, deliberate crossing — dome cars, a travelling chef and a crew that knows your name before you board.</p>
+    <div class="jour-grid">
+      <a class="jour b-reveal" href="#enquire">
+        <div class="ph" style="background:linear-gradient(165deg,#0e2c3c,#1a485e)">
+          <span class="jour86">01</span>
+          <span class="ph-label">PLACEHOLDER: image needed - Norway fjord dome car</span>
+        </div>
+        <div class="jour-body">
+          <span class="area">Norway</span>
+          <h3>Fjords &amp; Midnight Dome</h3>
+          <p>Glaciers, stilted villages and a dome car built for light that never quite sets.</p>
+          <span class="price">from <i>€4,900</i><span>6 days</span></span>
+        </div>
+      </a>
+      <a class="jour b-reveal" href="#enquire">
+        <div class="ph" style="background:linear-gradient(165deg,#3a240f,#5d3a18)">
+          <span class="jour86">02</span>
+          <span class="ph-label">PLACEHOLDER: image needed - Italy coastal track</span>
+        </div>
+        <div class="jour-body">
+          <span class="area">Italy</span>
+          <h3>Riviera in Motion</h3>
+          <p>Leaning into Cinque Terre curves, with a private chef prising lemons off the cliffs.</p>
+          <span class="price">from <i>€4,200</i><span>5 days</span></span>
+        </div>
+      </a>
+      <a class="jour b-reveal" href="#enquire">
+        <div class="ph" style="background:linear-gradient(165deg,#3a2a10,#5f4214)">
+          <span class="jour86">03</span>
+          <span class="ph-label">PLACEHOLDER: image needed - Turkey Anatolian plateau</span>
+        </div>
+        <div class="jour-body">
+          <span class="area">Turkey</span>
+          <h3>Anatolian Orient</h3>
+          <p>Bosporus to Cappadocia by rail, chai in the observation lounge at sundown.</p>
+          <span class="price">from <i>€3,800</i><span>7 days</span></span>
+        </div>
+      </a>
+      <a class="jour b-reveal" href="#enquire">
+        <div class="ph" style="background:linear-gradient(165deg,#173441,#26526a)">
+          <span class="jour86">04</span>
+          <span class="ph-label">PLACEHOLDER: image needed - Greece Aegean rail &amp; sail</span>
+        </div>
+        <div class="jour-body">
+          <span class="area">Greece</span>
+          <h3>Aegean &amp; Marble</h3>
+          <p>Mountain rail threading olive country, ending where the ferries leave for the isles.</p>
+          <span class="price">from <i>€4,600</i><span>6 days</span></span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EXPERIENCE: amenities ===== -->
+<section class="section section--tight" id="experience">
+  <div class="wrap">
+    <p class="eyebrow b-reveal">The Experience</p>
+    <h2 class="h2 b-reveal">A hotel room<br><em>with a destination.</em></h2>
+    <div class="amen-grid">
+      <div class="amen b-reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/></svg></div>
+        <h3>Private Cabin</h3>
+        <p>A cabin of your own — twin berths, linen from Italy and a window framed to the horizon.</p>
+      </div>
+      <div class="amen b-reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" x2="18" y1="17" y2="17"/></svg></div>
+        <h3>Travelling Chef</h3>
+        <p>Menus written the morning of departure, sourced from the stations we pass.</p>
+      </div>
+      <div class="amen b-reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></div>
+        <h3>Panoramic Dome</h3>
+        <p>A curved glass ceiling over the observation car — northern lights, included.</p>
+      </div>
+      <div class="amen b-reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>
+        <h3>Butler Service</h3>
+        <p>Your carriage steward attends from the platform to the last morning coffee.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STATS band ===== -->
+<section class="section" id="stats">
+  <div class="wrap">
+    <div class="stats-inner">
+      <p class="tagline b-reveal">A quarter century at the window.</p>
+      <div class="stat b-reveal"><b>12</b><span>Curated routes</span></div>
+      <div class="stat b-reveal"><b>18,000+</b><span>Rail kilometres</span></div>
+      <div class="stat b-reveal"><b>25</b><span>Years first-class</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VOICES / testimonials ===== -->
+<section class="section section--tight" id="voices">
+  <div class="wrap">
+    <p class="eyebrow b-reveal" style="justify-content:center">From Our Guests</p>
+    <div class="quote-wrap b-reveal">
+      <span class="quote-mark">"</span>
+      <blockquote class="q">We watched Norway slide past a wide glass dome, and for six days nobody asked for the time. Bellavista doesn't sell a seat — it sells a pace nobody else thinks to offer.</blockquote>
+      <div class="q-attr">
+        <span class="avatar">M</span>
+        <span class="who"><b>Margrethe &amp; Jonas K.</b><span>Oslo → Bergen, Summer 2026</span></span>
+      </div>
+      <div class="q-nav" role="tablist" aria-label="Testimonials">
+        <button type="button" aria-current="true"></button>
+        <button type="button" aria-current="false"></button>
+        <button type="button" aria-current="false"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ENQUIRE ===== -->
+<section class="section" id="enquire">
+  <div class="wrap enq-grid">
+    <div>
+      <p class="eyebrow b-reveal">Enquire</p>
+      <h2 class="h2 b-reveal">Tell us the month.<br><em>We handle the rest.</em></h2>
+      <p class="b-reveal">A travel designer calls within one working day. Seasons, sleeping cars, dietary notes — discussed before a single ticket is reserved.</p>
+    </div>
+    <form class="enq b-reveal" onsubmit="return false;">
+      <div class="field"><label for="enq-name">Full name</label><input id="enq-name" type="text" placeholder="Anna Foss" required></div>
+      <div class="field"><label for="enq-email">Email</label><input id="enq-email" type="email" placeholder="anna@example.com" required></div>
+      <div class="field"><label for="enq-journey">Journey</label>
+        <select id="enq-journey">
+          <option>Fjords &amp; Midnight Dome — Norway</option>
+          <option>Riviera in Motion — Italy</option>
+          <option>Anatolian Orient — Turkey</option>
+          <option>Aegean &amp; Marble — Greece</option>
+          <option>Still deciding — advise me</option>
+        </select></div>
+      <div class="field"><label for="enq-notes">Preferred season / notes</label><textarea id="enq-notes" placeholder="September, gluten-free, a berth facing the sea if possible…"></textarea></div>
+      <button type="submit" class="cta-solid">Request itinerary →</button>
+      <p class="notes">No payment taken today. An itinerary, a rail map and a phone call — that's it.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <span class="logo">Viatges Bellavista</span>
+        <p>Luxury rail travel across four countries — slow departures, fast friends. Oslo to Athens by first-class carriage.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Explore</h4>
+        <a href="#journeys">Journeys</a>
+        <a href="#experience">The Experience</a>
+        <a href="#voices">Guest Stories</a>
+        <a href="#enquire">Plan a Trip</a>
+      </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <ul>
+          <li>Barcelona · Oslo · Athens</li>
+          <li>concierge@bellavista.travel</li>
+          <li>+34 900 555 000</li>
+        </ul>
+      </div>
+      <div class="foot-news">
+        <h4>Winter Dispatches</h4>
+        <p>One letter a season — new routes, dome-car dawns, and fares for members first.</p>
+        <div class="newsl">
+          <input type="email" placeholder="Your email" aria-label="Email">
+          <button type="button">Join</button>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2027 Viatges Bellavista. A luxury rail collection.</span>
+      <span class="socs"><a href="#">Instagram</a><a href="#">Newsletter</a><a href="#">Press</a></span>
+    </div>
+  </div>
+</footer>
+
 <div class="menu" id="menu" hidden>
   <button type="button" class="menu-close" aria-label="Close menu">✕</button>
   <a href="#journeys" style="--i:0">Journeys</a>
@@ -291,6 +595,24 @@ body.menu-open{overflow:hidden}
       });
     });
   }
+})();
+</script>
+<script>
+/* Body scroll-reveal (intentionally after hero script; hero untouched) */
+(function(){
+  var els = document.querySelectorAll('.b-reveal');
+  if(!els.length) return;
+  if(!('IntersectionObserver' in window)){
+    for(var i=0;i<els.length;i++){ els[i].classList.add('in'); }
+    return;
+  }
+  els.forEach(function(e,i){ e.style.setProperty('--rd', ((i % 8) * 70) + 'ms'); });
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, {threshold:.12, rootMargin:'0px 0px -6% 0px'});
+  els.forEach(function(e){ io.observe(e); });
 })();
 </script>
 </body>
