@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bellavia — Four countries, one window seat.</title>
+<link rel="icon" href='data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"%3E%3Crect width="64" height="64" fill="%230b0b0a"/%3E%3Ctext x="32" y="44" font-family="Georgia,serif" font-size="34" fill="%23ffffff" text-anchor="middle"%3EB%3C/text%3E%3C/svg%3E'>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Marcellus&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>(function(){try{if(!matchMedia||!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim');}catch(e){}})();</script>
+<style>
+:root{
+  --font-logo:'Marcellus','Times New Roman',serif;
+  --font-display:'DM Serif Display',Georgia,serif;
+  --font-body:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --bg:#0b0b0a; --ink-light:#ffffff; --ink-dark:#1E2B1C; --on-light:#14110d;
+  --ink:#ffffff; --chip-bg:#ffffff; --chip-text:#14110d;
+  --title-shadow:0 2px 24px rgba(0,0,0,.32);
+  --sub-shadow:0 1px 16px rgba(0,0,0,.30);
+  --chrome-shadow:0 1px 14px rgba(0,0,0,.35);
+  --ease-menu:cubic-bezier(.4,0,.2,1); --ease-quint:cubic-bezier(.22,1,.36,1);
+}
+html,body{margin:0;padding:0;background:#0b0b0a!important}  /* first rule */
+*{box-sizing:border-box}
+a{color:#fff;text-decoration:none}
+a:hover{color:rgba(255,255,255,.7)}
+input::placeholder{color:currentColor;opacity:.5}
+:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:8px}
+
+@keyframes trainBob{
+  0%,100%{transform:translateY(0) scale(1.03)}
+  50%{transform:translateY(-6px) scale(1.03)}
+}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes settle{from{opacity:0;transform:translateY(10px) scale(.965)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+.hero{position:relative;width:100%;height:100vh;overflow:hidden;background:#0b0b0a}
+@supports (height:100dvh){.hero{height:100dvh}}
+
+.clip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1000ms ease-in-out}
+.clip.is-active{opacity:1}
+
+.train{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;pointer-events:none;will-change:transform;animation:trainBob 3s ease-in-out infinite;transition:opacity 700ms ease-out}
+.anim .train{opacity:0}
+.anim.play .train{opacity:1}
+
+.stage{position:relative;z-index:2;display:grid;grid-template-rows:auto 1fr;height:100%;padding:clamp(18px,3vh,34px) clamp(20px,4.5vw,64px) 0}
+
+.bar{display:flex;align-items:baseline;justify-content:space-between;gap:20px}
+.logo{font-family:var(--font-logo);font-size:clamp(1.6rem,2.8vw,2.15rem);color:#fff;letter-spacing:.01em;text-shadow:var(--chrome-shadow)}
+.nav{display:none;align-items:center;gap:clamp(18px,2.6vw,38px)}
+.nav a{font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#fff;text-shadow:var(--chrome-shadow)}
+.nav a:hover{color:#fff}
+.nav .dot{color:rgba(255,255,255,.6);font-size:.8rem}
+.btn-outline{font-family:var(--font-body);font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.55);border-radius:8px;padding:12px 22px;cursor:pointer;transition:background 220ms ease,color 220ms ease,border-color 220ms ease}
+.btn-outline:hover{background:#fff;color:#14110d;border-color:#fff}
+
+.burger{width:46px;height:46px;min-width:44px;min-height:44px;border:1px solid rgba(255,255,255,.5);border-radius:8px;background:transparent;cursor:pointer;display:grid;place-items:center;position:relative}
+.lines{position:absolute;display:grid;gap:6px}
+.lines span{display:block;width:18px;height:1px;background:#fff}
+.cross{position:absolute;width:18px;height:18px}
+.cross span{position:absolute;top:8px;left:0;width:18px;height:1px;background:#fff}
+.cross span:nth-child(1){transform:rotate(45deg)}
+.cross span:nth-child(2){transform:rotate(-45deg)}
+.lines,.cross{transition:transform 300ms ease,opacity 300ms ease}
+.lines{transform:rotate(0) scale(1);opacity:1}
+.cross{transform:rotate(-90deg);opacity:0}
+.is-open .lines{transform:rotate(90deg) scale(.75);opacity:0}
+.is-open .cross{transform:rotate(0);opacity:1}
+
+.copy-wrap{display:flex;align-items:center;justify-content:center;padding-bottom:clamp(240px,calc(19vh + 190px),420px)}
+.copy{display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(12px,2vh,22px);max-width:44rem}
+h1{margin:0;font-family:var(--font-display);font-weight:400;font-size:clamp(2rem,5.6vw,4.25rem);line-height:.94;letter-spacing:-.015em;text-wrap:pretty;text-shadow:var(--title-shadow);color:var(--ink);transition:color 700ms ease,text-shadow 700ms ease}
+h1 em{font-style:italic}
+.sub{margin:0;max-width:30rem;font-size:clamp(1rem,1.6vw,1.15rem);font-weight:500;line-height:1.35;text-shadow:var(--sub-shadow);color:var(--ink);transition:color 700ms ease,text-shadow 700ms ease}
+.cta-row{display:flex;justify-content:center;padding-top:clamp(18px,4vh,44px)}
+.cta{display:inline-flex;align-items:center;gap:12px;font-family:var(--font-body);font-size:.76rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;border-radius:999px;padding:8px 8px 8px 26px;cursor:pointer;background:rgba(255,255,255,.10);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.40);box-shadow:inset 0 1px 0 rgba(255,255,255,.25);color:var(--ink);transition:color 700ms ease,background 240ms ease}
+.cta:hover{background:rgba(255,255,255,.20)}
+.chip{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font-size:.95rem;background:var(--chip-bg);color:var(--chip-text);transition:background 700ms ease,color 700ms ease}
+
+.tabbar-wrap{position:absolute;left:0;right:0;bottom:clamp(96px,19vh,190px);display:flex;justify-content:center;padding:0 clamp(16px,4vw,48px);pointer-events:none}
+.tabbar{pointer-events:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(6px,1vw,12px);padding:8px;border-radius:12px;background:rgba(12,12,11,.16);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 30px rgba(0,0,0,.18)}
+.tab{display:flex;align-items:baseline;gap:8px;padding:10px clamp(12px,1.6vw,20px);border:none;border-radius:8px;cursor:pointer;background:transparent;opacity:.72;transition:background 400ms ease,opacity 400ms ease}
+.tab:hover{opacity:1}
+.tab[aria-selected="true"]{background:rgba(255,255,255,.18);opacity:1}
+.num{font-family:var(--font-body);font-size:.64rem;font-weight:700;letter-spacing:.12em;color:rgba(255,255,255,.70)}
+.label{font-family:var(--font-display);font-size:clamp(1.05rem,1.9vw,1.4rem);line-height:1;color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.40)}
+
+.menu{position:fixed;inset:0;z-index:50;background:rgba(11,11,10,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:18px;padding:0 clamp(20px,8vw,64px)}
+.menu[hidden]{display:none}
+.menu-close{position:absolute;top:clamp(18px,3vh,34px);right:clamp(20px,4.5vw,64px);width:46px;height:46px;border:1px solid rgba(255,255,255,.4);border-radius:8px;background:transparent;color:#fff;font-size:1rem;cursor:pointer}
+.menu a{font-family:var(--font-display);font-size:2rem;color:#fff;opacity:0;transform:translateY(16px);transition:opacity 500ms var(--ease-menu),transform 500ms var(--ease-menu);transition-delay:calc(100ms + var(--i) * 50ms)}
+.menu.in a{opacity:1;transform:translateY(0)}
+.btn-solid{margin-top:14px;font-family:var(--font-body);font-size:.74rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#14110d;background:#fff;border:none;border-radius:8px;padding:16px 28px;cursor:pointer;opacity:0;transform:scale(.92);transition:transform 500ms var(--ease-menu),opacity 500ms var(--ease-menu);transition-delay:300ms}
+.menu.in .btn-solid{opacity:1;transform:scale(1)}
+body.menu-open{overflow:hidden}
+
+/* ENTRANCE */
+.anim .logo,.anim .nav,.anim .burger{animation:fade 600ms var(--ease-quint) both;animation-delay:80ms}
+.anim .copy h1{animation:rise 900ms var(--ease-quint) both;animation-delay:180ms}
+.anim .sub{animation:rise 900ms var(--ease-quint) both;animation-delay:300ms}
+.anim .cta{animation:settle 800ms var(--ease-quint) both;animation-delay:420ms}
+.anim .tabbar-wrap{animation:fade 700ms var(--ease-quint) both;animation-delay:560ms}
+
+/* RESPONSIVE */
+@media (min-width:768px){
+  .nav{display:flex}
+  .burger{display:none}
+}
+@media (min-width:1440px){
+  /* no structural change; clamp upper bounds take over */
+}
+@media (max-height:620px){
+  .copy-wrap{padding-bottom:clamp(140px,24vh,240px)}
+  .tabbar-wrap{bottom:clamp(56px,12vh,96px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .clip{transition:opacity 200ms ease-in-out}
+  .train{animation:none;transform:scale(1.03)}
+  .anim *, .anim *::before, .anim *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body style="background:#0b0b0a">
+<section class="hero">
+  <video class="clip" muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <video class="clip" muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <video class="clip" muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <video class="clip" muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <img class="train" src="https://media.kolpusites.com/train/train_compressed.webp" alt="" aria-hidden="true">
+  <div class="stage">
+    <header class="bar">
+      <a class="logo" href="#">Bellavia</a>
+      <nav class="nav">
+        <a href="#journeys">Journeys</a><span class="dot" aria-hidden="true">·</span>
+        <a href="#rail">Rail Routes</a><span class="dot" aria-hidden="true">·</span>
+        <a href="#stays">Stays</a><span class="dot" aria-hidden="true">·</span>
+        <a href="#about">About Us</a>
+        <button type="button" class="btn-outline">Plan a Trip</button>
+      </nav>
+      <button type="button" class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+        <span class="lines"><span></span><span></span></span>
+        <span class="cross"><span></span><span></span></span>
+      </button>
+    </header>
+    <div class="copy-wrap">
+      <div class="copy">
+        <h1>Four countries,<br><em>one window seat.</em></h1>
+        <p class="sub">Rail-first itineraries through Norway, Italy, Turkey and Greece. Tell us the month; we handle the rest.</p>
+        <div class="cta-row">
+          <button type="button" class="cta">Browse 2027 Journeys<span class="chip" aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="tabbar-wrap">
+      <div class="tabbar" role="tablist" aria-label="Destinations">
+        <button type="button" class="tab" role="tab" data-i="0" aria-selected="false"><span class="num">01</span><span class="label">Norway</span></button>
+        <button type="button" class="tab" role="tab" data-i="1" aria-selected="false"><span class="num">02</span><span class="label">Italy</span></button>
+        <button type="button" class="tab" role="tab" data-i="2" aria-selected="false"><span class="num">03</span><span class="label">Turkey</span></button>
+        <button type="button" class="tab" role="tab" data-i="3" aria-selected="false"><span class="num">04</span><span class="label">Greece</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="menu" id="menu" hidden>
+  <button type="button" class="menu-close" aria-label="Close menu">✕</button>
+  <a href="#journeys" style="--i:0">Journeys</a>
+  <a href="#rail" style="--i:1">Rail Routes</a>
+  <a href="#stays" style="--i:2">Stays</a>
+  <a href="#about" style="--i:3">About Us</a>
+  <button type="button" class="btn-solid">Plan a Trip</button>
+</div>
+<script>
+(function(){
+  var root=document.documentElement;
+  var state={active:0,transitioning:false,menuOpen:false};
+  var XFADE_MS=1000, DARK_INDEX=2, DARK_INK='#1E2B1C';
+  var videos=document.querySelectorAll('.clip');
+  var tabs=document.querySelectorAll('.tab');
+  var tabbar=document.querySelector('.tabbar');
+  var burger=document.querySelector('.burger');
+  var menu=document.getElementById('menu');
+  var lockT=null, mediaIn=false;
+  var SRCS=[
+    'https://media.kolpusites.com/train/norway_compressed.mp4',
+    'https://media.kolpusites.com/train/Italy_compressed.mp4',
+    'https://media.kolpusites.com/train/turkey_compressed.mp4',
+    'https://media.kolpusites.com/train/Greece_compressed.mp4'
+  ];
+
+  function paint(){
+    var dark = state.active === DARK_INDEX;
+    root.style.setProperty('--ink',       dark ? DARK_INK : '#ffffff');
+    root.style.setProperty('--chip-bg',   dark ? DARK_INK : '#ffffff');
+    root.style.setProperty('--chip-text', dark ? '#ffffff' : '#14110d');
+    videos.forEach(function(v,i){ v.classList.toggle('is-active', i === state.active); });
+    tabs.forEach(function(t,i){ t.setAttribute('aria-selected', String(i === state.active)); });
+  }
+  function pick(i){
+    if (i === state.active || state.transitioning) return;          // hard lock
+    var el = videos[i];
+    if (el){ try{ el.currentTime = 0; }catch(e){}  el.play().catch(function(){}); }
+    state.active = i; state.transitioning = true;
+    clearTimeout(lockT);
+    lockT = setTimeout(function(){ state.transitioning = false; }, XFADE_MS);
+    paint();
+  }
+
+  function toggleMenu(force){
+    var open = typeof force === 'boolean' ? force : !state.menuOpen;
+    if (state.menuOpen === open) return;
+    state.menuOpen = open;
+    if (open){
+      menu.hidden = false;
+      document.body.classList.add('menu-open');
+      burger.classList.add('is-open');
+      burger.setAttribute('aria-expanded','true');
+      burger.setAttribute('aria-label','Close menu');
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){ menu.classList.add('in'); }); });
+    } else {
+      menu.classList.remove('in');
+      burger.classList.remove('is-open');
+      burger.setAttribute('aria-expanded','false');
+      burger.setAttribute('aria-label','Open menu');
+      setTimeout(function(){ if(!state.menuOpen){ menu.hidden = true; document.body.classList.remove('menu-open'); } }, 260);
+    }
+  }
+
+  function setup(){
+    videos.forEach(function(v,i){
+      if (v.dataset.bound === SRCS[i]) return;
+      v.muted = true; v.playsInline = true; v.loop = true;
+      v.src = SRCS[i]; v.load();
+      v.playbackRate = (i === 0 ? 0.7 : 1);
+      v.dataset.bound = SRCS[i];
+      var go = function(){ v.play().catch(function(){}); };
+      go();
+      v.addEventListener('canplay', go, {once:true});
+    });
+    function enterMedia(){
+      if (mediaIn) return; mediaIn = true;
+      if (root.classList.contains('anim') && !root.classList.contains('play')) root.classList.add('play');
+      if (state.active === 0) paint();
+    }
+    videos[0].addEventListener('canplay', enterMedia, {once:true});
+    setTimeout(enterMedia, 1200);
+  }
+
+  tabs.forEach(function(t,i){
+    t.addEventListener('click', function(){ pick(i); });
+  });
+  tabbar.addEventListener('keydown', function(e){
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault();
+    var j = state.active;
+    j = (e.key === 'ArrowRight') ? (j + 1) % 4 : (j + 3) % 4;
+    pick(j);
+    tabs[j].focus();
+  });
+  burger.addEventListener('click', function(){ toggleMenu(); });
+  menu.querySelector('.menu-close').addEventListener('click', function(){ toggleMenu(false); burger.focus(); });
+  menu.querySelector('.btn-solid').addEventListener('click', function(){ toggleMenu(false); });
+  menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ toggleMenu(false); }); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && state.menuOpen){ toggleMenu(false); burger.focus(); }
+  });
+  window.addEventListener('resize', function(){
+    if (window.innerWidth >= 768 && state.menuOpen){ toggleMenu(false); }
+  });
+
+  setup();
+
+  /* ENTRANCE DRIVER */
+  if (root.classList.contains('anim')){
+    var entered = false;
+    var fontsReady = null;
+    try { fontsReady = Promise.race([document.fonts.ready, new Promise(function(r){ setTimeout(r, 500); })]); }
+    catch(e){ fontsReady = Promise.resolve(); }
+    fontsReady.then(function(){
+      if (entered) return; entered = true;
+      requestAnimationFrame(function(){
+        requestAnimationFrame(function(){
+          root.classList.add('play');
+          setTimeout(function(){
+            root.classList.remove('anim');
+            root.classList.remove('play');
+          }, 1400);
+        });
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
